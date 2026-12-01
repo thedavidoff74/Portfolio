@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Davide Just — 3D Artist · Concept Artist · Illustrator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fde3f9;--ink:#15130f;--coral:#ff5757;--green:#1d3a2a;--warm:#fff8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fde3f9}}
+*,*:before,*:after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;transition:background .6s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+.disp{font-family:Oxanium,"Arial Narrow",sans-serif;color:var(--coral);text-transform:uppercase;line-height:.88;margin:0;font-weight:600}
+.lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:flex-end;gap:2rem;padding:1.4rem clamp(1rem,4vw,3rem);z-index:20}
+nav a{position:relative}nav a:after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
+.logo{position:fixed;left:clamp(1rem,4vw,3rem);top:calc(1.4rem + env(safe-area-inset-top,0px));z-index:21}
+section{display:none;min-height:100vh;padding:6rem clamp(1rem,4vw,3rem) 4rem}section.on{display:block;animation:in .7s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2rem;align-items:start}
+.hero h1{font-size:clamp(3.4rem,11vw,10rem)}.hero p{max-width:26ch;margin:1.5rem 0 0}.roles{margin-top:1.5rem}
+.crocs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,3vw,3rem)}
+.croc{display:block;text-align:center}.croc .lab{display:block;margin-bottom:1rem}
+.croc svg{width:100%;height:auto;max-height:72vh;overflow:visible}
+.croc small{display:block;margin-top:.8rem;opacity:.65;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.crocs{margin-top:2rem}.croc small{display:none}}
+/* work */
+.pg h2{font-size:clamp(3rem,9vw,8rem);margin-bottom:3rem}
+.collage{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.8rem,2vw,2rem);align-items:start}
+.card{display:block;position:relative;overflow:hidden;background:#ddd}
+.card .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease,transform 6s cubic-bezier(.2,.6,.2,1);transform:scale(1);display:flex;align-items:flex-end;padding:1rem;color:#fff8;font-size:12px;letter-spacing:.1em}
+.card .sl.show{opacity:1;transform:scale(1.07)}
+.card .meta{position:absolute;left:1rem;top:1rem;color:#fff;z-index:2;mix-blend-mode:difference}
+.c1{grid-column:1/-1;aspect-ratio:21/9}.c2{grid-column:1/6;aspect-ratio:4/3.6}.c3{grid-column:6/13;aspect-ratio:1/1;margin-top:4rem}
+.c4{grid-column:2/6;aspect-ratio:3/4}.c5{grid-column:7/12;aspect-ratio:16/10;margin-top:-5rem;z-index:2}
+@media(max-width:760px){.collage>*{grid-column:1/-1!important;margin:0!important}.c3,.c4{width:82%}.c4{margin-left:auto!important}}
+/* about/contact */
+.txt{max-width:60ch}.txt h3{font-family:Oxanium;color:var(--coral);text-transform:uppercase;margin:2.2rem 0 .5rem;font-size:1.3rem}
+.txt ul{padding:0;list-style:none;margin:0}.big{font-size:clamp(1.6rem,4vw,3rem);font-family:Oxanium;color:var(--coral)}
+.ph{background:#fff8;padding:.1em .4em;font-size:.9em}
+#cur{position:fixed;left:0;top:0;pointer-events:none;z-index:99;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--coral);color:#fff;padding:.4em .8em;border-radius:99px;opacity:0;transition:opacity .35s;white-space:nowrap}
+#cur.on{opacity:1}
+footer{padding:2rem clamp(1rem,4vw,3rem);opacity:.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<a class="logo lab" href="#home" aria-label="Home">DJ</a>
+<nav aria-label="Main"><a class="lab" href="#work">Work</a><a class="lab" href="#about">About</a><a class="lab" href="#contact">Contact</a></nav>
+<main>
+<section id="home"><div class="hero"><div>
+<h1 class="disp">Davide<br>Just</h1>
+<div class="roles">3D Artist<br>Concept Artist<br>Illustrator</div>
+<p>Creating characters, worlds and visual stories between the strange and the believable.</p></div>
+<div class="crocs" id="crocs"></div></div></section>
+
+<section id="work" class="pg"><h2 class="disp">Work</h2><div class="collage" id="collage"></div></section>
+
+<section id="about" class="pg"><h2 class="disp">About</h2><div class="txt">
+<p class="big">Independent artist between art direction and game development.</p>
+<h3>Focus</h3><p>3D characters and creatures, concept art, illustration, environments and atmospheric worldbuilding. Freelance design and illustration since 2022. <span class="ph">[Your own bio text here]</span></p>
+<h3>Education</h3><ul><li>M.A. Multimedia Design — Burg Giebichenstein University of Art and Design Halle</li><li>B.A. Communication Design — Augsburg University of Applied Sciences</li><li>Biology, Art History, Italian</li><li>Accademia di Belle Arti Bologna &amp; Roma (study periods)</li></ul>
+<h3>Software</h3><p>Blender · Unreal Engine 5 · ZBrush · Substance Painter · Photoshop · Illustrator · InDesign · Procreate · After Effects</p>
+<h3>Languages</h3><p>German · English · Italian · French</p></div></section>
+
+<section id="contact" class="pg"><h2 class="disp">Contact</h2><div class="txt">
+<p class="big"><a href="mailto:hello@davidejust.com" data-cur="Write">hello@davidejust.com</a></p>
+<p><span class="ph">[Placeholder: replace with your professional email]</span></p>
+<p><span class="ph">[ArtStation / Instagram / LinkedIn links]</span></p></div></section>
+</main>
+<footer class="lab">© 2026 Davide Just</footer>
+<div id="cur" aria-hidden="true"></div>
+<script>
+/* ---------- DATA: add projects here ---------- */
+const CROCS=[{t:"3D Art",d:"Characters, creatures, modeling",href:"#work",speed:1.0,amp:1,fill:"#8c8c8c"},
+{t:"Concept Art",d:"Worlds, designs, explorations",href:"#work",speed:1.35,amp:.8,fill:"#8c8c8c"},
+{t:"Illustration",d:"Narrative and editorial work",href:"#work",speed:.8,amp:1.2,fill:"#2b3a24"}];
+// slides: replace colors with {src:"images/projects/...jpg"} once assets exist
+const PROJECTS=[{id:"the-mangrove-line",title:"The Mangrove Line",cat:"3D Art · Unreal Engine 5",cls:"c1",slides:["#2f4a2a","#1e3320","#3d5a35"]},
+{id:"character-art",title:"Character Art",cat:"Illustration",cls:"c2",slides:["#e8e4dc","#555","#bbb"]},
+{id:"environment-art",title:"Environment Art",cat:"3D Art",cls:"c3",slides:["#3a82ac","#c99a62","#2a6a8a"]},
+{id:"creature-design",title:"Creature Design",cat:"Concept Art",cls:"c4",slides:["#6a3b4a","#3a2530"]},
+{id:"personal-projects",title:"Personal Projects",cat:"Mixed",cls:"c5",slides:["#c85a3a","#e6a05a"]}];
+/* ---------- routing ---------- */
+const routes=["home","work","about","contact"];
+function route(){const h=(location.hash||"#home").slice(1);const id=routes.includes(h)?h:"home";
+document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+id));
+document.body.style.background=id==="about"?"#ffd6d0":id==="contact"?"#f6d9ef":"";scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,TOUCH=matchMedia("(hover:none)").matches;
+/* ---------- crocodiles ---------- */
+const crocWrap=document.getElementById("crocs");
+const body="M50 4c9 0 14 12 15 26 6 4 11 6 12 12-3 4-8 5-11 6 1 14 1 26-3 40-1 12-3 24-7 42l-8 10h-4l-8-10c-4-18-6-30-7-42-4-14-4-26-3-40-3-1-8-2-11-6 1-6 6-8 12-12 1-14 6-26 15-26z";
+CROCS.forEach((c,i)=>{const a=document.createElement("a");a.className="croc";a.href=c.href;a.dataset.cur=c.t;
+a.innerHTML=`<span class="lab">${c.t}</span><svg viewBox="0 0 100 200" role="img" aria-label="Crocodile placeholder: replace with your model video"><g class="sw"><path d="${body}" fill="${c.fill}" stroke="#15130f" stroke-width=".6"/><path d="M50 14v150M40 40v110M60 40v110" stroke="#0004" stroke-width="1" fill="none"/></g></svg><small>${c.d}</small>`;
+crocWrap.append(a);c.el=a;c.g=a.querySelector(".sw");c.k=0;c.target=0;c.ph=i*2;
+const on=()=>c.target=1,off=()=>c.target=0;a.addEventListener("pointerenter",on);a.addEventListener("pointerleave",off);a.addEventListener("focus",on);a.addEventListener("blur",off);
+if(TOUCH&&!RM)new IntersectionObserver(e=>c.target=e[0].isIntersecting?.6:0,{threshold:.6}).observe(a)});
+let T=0;(function loop(){T+=.016;if(!RM)CROCS.forEach(c=>{c.k+=(c.target-c.k)*.06;
+const s=Math.sin(T*2.2*c.speed+c.ph)*c.k*c.amp;c.g.style.transformOrigin="50% 10%";
+c.g.style.transform=`rotate(${s*3.5}deg) translateX(${Math.sin(T*1.1*c.speed+c.ph)*c.k*c.amp*2}px) skewX(${s*-2}deg)`});
+requestAnimationFrame(loop)})();
+/* ---------- collage + slideshow ---------- */
+const col=document.getElementById("collage");
+PROJECTS.forEach(p=>{const a=document.createElement("a");a.className="card "+p.cls;a.href="#work";a.dataset.cur="View project";a.setAttribute("aria-label",p.title);
+a.innerHTML=p.slides.map((s,i)=>`<div class="sl${i?"":" show"}" style="background:${s}">${i?"":"[placeholder] "}${p.title} ${i+1}</div>`).join("")+`<div class="meta lab">${p.title}<br>${p.cat}</div>`;
+col.append(a);let n=0,t;const sl=[...a.querySelectorAll(".sl")];
+const step=()=>{sl[n].classList.remove("show");n=(n+1)%sl.length;sl[n].classList.add("show")};
+a.addEventListener("pointerenter",()=>{if(RM)return;step();t=setInterval(step,2600)});
+a.addEventListener("pointerleave",()=>{clearInterval(t);sl[n].classList.remove("show");n=0;sl[0].classList.add("show")})});
+/* ---------- cursor label with inertia ---------- */
+if(!TOUCH&&!RM){const cur=document.getElementById("cur");let mx=0,my=0,x=0,y=0;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;const el=e.target.closest("[data-cur]");
+if(el){cur.textContent=el.dataset.cur;cur.classList.add("on")}else cur.classList.remove("on")});
+document.addEventListener("pointerleave",()=>cur.classList.remove("on"));
+(function f(){x+=(mx+18-x)*.12;y+=(my+18-y)*.12;cur.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(f)})()}
+</script></body></html>
